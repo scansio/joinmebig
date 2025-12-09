@@ -421,6 +421,40 @@ CREATE TABLE `file_share` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================================
+-- Company Details Table
+-- ============================================================
+
+-- Table: company_details (Company/Site Settings)
+CREATE TABLE `company_details` (
+  `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `company_name` varchar(255) DEFAULT 'Joinme',
+  `email` varchar(255) DEFAULT NULL,
+  `mobile` varchar(50) DEFAULT NULL,
+  `address` text DEFAULT NULL,
+  `logo` varchar(255) DEFAULT NULL,
+  `fav_icon` varchar(255) DEFAULT NULL,
+  `website` varchar(255) DEFAULT NULL,
+  `smtp_host` varchar(255) DEFAULT NULL,
+  `smtp_port` int(11) DEFAULT 465,
+  `smtp_user` varchar(255) DEFAULT NULL,
+  `smtp_pass` varchar(255) DEFAULT NULL,
+  `facebook_url` varchar(255) DEFAULT NULL,
+  `twitter_url` varchar(255) DEFAULT NULL,
+  `linkedin_url` varchar(255) DEFAULT NULL,
+  `instagram_url` varchar(255) DEFAULT NULL,
+  `about_us` text DEFAULT NULL,
+  `terms_conditions` text DEFAULT NULL,
+  `privacy_policy` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Insert default company details
+INSERT INTO `company_details` (`company_name`, `email`, `mobile`, `logo`, `fav_icon`, `website`, `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`) VALUES
+('Joinme', 'joinmeimage@gmail.com', '(414) 973-9021', 'uploads/logo.png', 'uploads/logo.png', 'https://admin.joinme.co.in', 'ssl://smtp.gmail.com', 465, 'noreplayjoinme@gmail.com', 'Qqaazzxxssww@123');
+
+-- ============================================================
 -- Newsletter Subscription Table
 -- ============================================================
 
